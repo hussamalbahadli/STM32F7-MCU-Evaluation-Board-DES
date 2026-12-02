@@ -20,4 +20,22 @@
  *   GPIOK 0x40022800
  */
 
+/*------------------ 02. Register Offsets ------------------*/
+#define GPIO_MODER_OFFSET   0x00UL
+#define GPIO_OTYPER_OFFSET  0x04UL
+#define GPIO_OSPEEDR_OFFSET 0x08UL
+#define GPIO_PUPDR_OFFSET   0x0CUL
+#define GPIO_IDR_OFFSET     0x10UL
+#define GPIO_ODR_OFFSET     0x14UL
+#define GPIO_BSRR_OFFSET    0x18UL
+
+/*------------------ 03. Register Definitions ------------------*/
+#define GPIO_MODER(PORT)    (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_MODER_OFFSET))
+#define GPIO_OTYPER(PORT)   (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_OTYPER_OFFSET))
+#define GPIO_OSPEEDR(PORT)  (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_OSPEEDR_OFFSET))
+#define GPIO_PUPDR(PORT)    (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_PUPDR_OFFSET))
+#define GPIO_IDR(PORT)      (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_IDR_OFFSET))
+#define GPIO_ODR(PORT)      (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_ODR_OFFSET))
+#define GPIO_BSRR(PORT)     (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_BSRR_OFFSET))
+
 #endif
