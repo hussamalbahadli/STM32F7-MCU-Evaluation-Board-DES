@@ -38,4 +38,10 @@
 #define GPIO_ODR(PORT)      (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_ODR_OFFSET))
 #define GPIO_BSRR(PORT)     (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_BSRR_OFFSET))
 
+/*------------------ 04. Output Speed Values (OSPEEDR) ------------------*/
+#define GPIO_SPEED_LOW          0x0     /* 00 */
+#define GPIO_SPEED_MEDIUM       0x1     /* 01 */
+#define GPIO_SPEED_HIGH         0x2     /* 10 */
+#define GPIO_SPEED_VERY_HIGH    0x3     /* 11 */
+
 #endif

@@ -8,6 +8,9 @@
 #ifndef GPIO_INTERFACE_H
 #define GPIO_INTERFACE_H
 
+#include "STD_TYPES.h"
+#include "BIT_MATH.h"
+
 /*------------------ 01. Port IDs ------------------*/
 #define GPIO_PORTA  0
 #define GPIO_PORTB  1
