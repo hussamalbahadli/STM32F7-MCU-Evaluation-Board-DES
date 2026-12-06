@@ -17,6 +17,11 @@ Driver/
  │    └── STK/
  ├── HAL/            Higher layer: uses MCAL, knows no registers
  └── SERVICES/       Generic services (scheduler, filters, ...)
+Example/
+ └── 01_GPIO_Blink/  One main.c per example
+Project/
+ ├── STM32F7_Drivers.uvprojx   One Keil project, one target per example
+ └── Startup/                  Hand-written startup file (vector table, Reset_Handler)
 ```
 
 Every driver consists of **four files**:
@@ -41,8 +46,9 @@ Every driver consists of **four files**:
 |---|---|
 | LIB | Done |
 | RCC | Done — HSI system clock, peripheral clock enable/disable |
-| GPIO | Not started |
-| STK | Not started |
+| GPIO | Done — pin mode (MODER/OTYPER/PUPDR packed in one byte), default speed from config, set/get/toggle through BSRR and IDR. Tested on the board |
+| Startup | Done — vector table, stack in DTCM, FPU enable, weak default handlers |
+| STK | Next |
 
 ---
 
@@ -56,7 +62,16 @@ The STM32F103 GPIO driver **will not work here at all**. This is not a small pat
 | Those 4 bits encode mode + type + speed together | Split into `MODER` + `OTYPER` + `OSPEEDR` + `PUPDR` |
 | GPIO clock on `APB2ENR` | GPIO clock on `AHB1ENR` |
 
-**But `GPIO_interface.h` stays byte-for-byte identical.** That is the entire point of the layered architecture: `Example/01_GPIO_Blink/main.c` compiles and runs unchanged on both MCUs.
+**But the API stays the same** — the function names, port IDs, pin IDs and mode names in `GPIO_interface.h` match the F103 driver. Only the values behind the mode names and the `_program.c` / `_private.h` files change. That is the point of the layered architecture: `Example/01_GPIO_Blink/main.c` builds and runs unchanged on both MCUs.
+
+On the F746 one mode argument must configure three registers, so the mode is packed into one `u8`:
+
+```
+bits 7:5 unused | bits 4:3 MODER | bit 2 OTYPER | bits 1:0 PUPDR
+GPIO_OUTPUT_PUSHPULL = 0x08   /* 000 01 0 00 */
+```
+
+`GPIO_voidSetPinDirection` unpacks it and writes each field with read-modify-write, so the other pins on the port are never touched.
 
 ---
 
@@ -76,9 +91,13 @@ HSI = 16 MHz · HSE from ST-LINK MCO = 8 MHz · Max core clock = 216 MHz
 
 ## Build
 
-Keil MDK-ARM (uVision 5). Add `Driver/LIB`, `Driver/MCAL/*` and the example folder to the include paths. Flash over the on-board ST-LINK.
+Keil MDK-ARM (uVision 5), Arm Compiler 6, MicroLIB. Open `Project/STM32F7_Drivers.uvprojx`, pick the example from the target list, build (F7) and flash over the on-board ST-LINK (F8).
 
-`Example/01_GPIO_Blink/main.c` is the acceptance test — it is never modified. Write `RCC` and `GPIO` until it runs as-is.
+- The drivers are added to the project once; every target shares them and adds its own `Example/NN_Name/main.c`.
+- New example: copy an existing target, swap the `main.c`, and point its output folder to `Objects/<target>/`.
+- Device pack: `Keil.STM32F7xx_DFP` 3.x. It no longer ships a startup component, so the startup file lives in `Project/Startup/` and only `CMSIS:CORE` is selected in the Run-Time Environment.
+
+`Example/01_GPIO_Blink/main.c` is the acceptance test for RCC and GPIO: its logic is never changed to suit the drivers. It runs on the board — LD1 blinks. Its delay is a busy loop and is not calibrated; the STK driver replaces it.
 
 ---
 
