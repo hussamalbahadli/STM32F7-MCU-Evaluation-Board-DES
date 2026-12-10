@@ -14,4 +14,6 @@
 void STK_voidInit(void);
 void STK_voidSetBusyWait(u32 Copy_u32Ticks);
 void STK_voidDelayMs(u32 Copy_u32Ms);
+void STK_voidSetIntervalPeriodic(u32 Copy_u32Ticks, void (*Copy_pvFunc)(void));
+void STK_voidSetIntervalPeriodicMs(u32 Copy_u32Ms, void (*Copy_pvFunc)(void));
 #endif

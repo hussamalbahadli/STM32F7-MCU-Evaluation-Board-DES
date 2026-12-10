@@ -11,6 +11,11 @@
 #include "STK_config.h"
 #include "STK_private.h"
 
+/*------------------ 00. Callback ------------------*/
+static void (*STK_pvCallback)(void) = NULL;   /* function the handler calls */
+static volatile u32 STK_u32MsCount  = 0;      /* ms counted so far          */
+static u32          STK_u32MsTarget = 0;      /* 0 = tick mode              */
+
 /*------------------ 01. Init ------------------*/
 void STK_voidInit(void)
 {
@@ -63,3 +68,67 @@ void STK_voidDelayMs(u32 Copy_u32Ms)
     }
 }
 
+/*------------------ 04. Periodic Interval ------------------*/
+void STK_voidSetIntervalPeriodic(u32 Copy_u32Ticks, void (*Copy_pvFunc)(void))
+{
+    /* 01. Range check */
+    if ((Copy_u32Ticks > 0x00FFFFFFUL) || (Copy_u32Ticks == 0) || (Copy_pvFunc == NULL))
+    {
+        return; /* TODO: error */
+    }
+
+    /* 02. Callback, tick mode (no software counting) */
+    STK_pvCallback  = Copy_pvFunc;
+    STK_u32MsTarget = 0;
+
+    /* 03. Period */
+    STK_LOAD = Copy_u32Ticks - 1;
+    STK_VAL  = 0;
+
+    /* 04. Interrupt on every reload, then start */
+    SET_BIT(STK_CTRL, STK_CTRL_TICKINT);
+    SET_BIT(STK_CTRL, STK_CTRL_ENABLE);
+}
+
+/*------------------ 05. Periodic Interval in Milliseconds ------------------*/
+void STK_voidSetIntervalPeriodicMs(u32 Copy_u32Ms, void (*Copy_pvFunc)(void))
+{
+    /* 01. Range check - any u32 is fine, the count is in software */
+    if ((Copy_u32Ms == 0) || (Copy_pvFunc == NULL))
+    {
+        return; /* TODO: error */
+    }
+
+    /* 02. Callback and software counter */
+    STK_pvCallback  = Copy_pvFunc;
+    STK_u32MsTarget = Copy_u32Ms;
+    STK_u32MsCount  = 0;
+
+    /* 03. Hardware period: 1 ms */
+    STK_LOAD = STK_TICKS_PER_MS - 1;
+    STK_VAL  = 0;
+
+    /* 04. Interrupt on every reload, then start */
+    SET_BIT(STK_CTRL, STK_CTRL_TICKINT);
+    SET_BIT(STK_CTRL, STK_CTRL_ENABLE);
+}
+
+/*------------------ 06. SysTick Handler ------------------*/
+/* Replaces the weak SysTick_Handler in the startup file (vector 15). */
+void SysTick_Handler(void)
+{
+    if (STK_u32MsTarget != 0)              /* ms mode: count first */
+    {
+        STK_u32MsCount++;
+        if (STK_u32MsCount < STK_u32MsTarget)
+        {
+            return;                        /* not yet */
+        }
+        STK_u32MsCount = 0;
+    }
+
+    if (STK_pvCallback != NULL)
+    {
+        STK_pvCallback();
+    }
+}
