@@ -6,7 +6,7 @@
 /****************************************************************/
 /* Acceptance test for the STK driver: LD1 toggles every second,
  * timed by SysTick instead of a busy loop.
- * Clock: HSI 16 MHz, SysTick from HCLK / 8 = 2 MHz -> 2,000,000 ticks = 1 s.
+ * Clock: HSI 16 MHz, SysTick from HCLK / 8 = 2 MHz; DelayMs(1000) = 1 s.
  * Check with a stopwatch: 10 toggles should take 10 seconds. */
 #include "STD_TYPES.h"
 #include "BIT_MATH.h"
@@ -14,8 +14,6 @@
 #include "RCC_interface.h"
 #include "GPIO_interface.h"
 #include "STK_interface.h"
-
-// #define ONE_SECOND_TICKS    2000000UL   /* 2 MHz x 1 s */
 
 int main(void)
 {
@@ -33,7 +31,6 @@ int main(void)
     while (1)
     {
         GPIO_voidTogglePin(GPIO_PORTB, GPIO_PIN0);
-        // STK_voidSetBusyWait(ONE_SECOND_TICKS);
-		 	STK_voidDelayMs(10000);
+        STK_voidDelayMs(1000);
     }
 }
