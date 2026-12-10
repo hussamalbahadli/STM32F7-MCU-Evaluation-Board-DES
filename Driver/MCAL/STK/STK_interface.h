@@ -13,5 +13,5 @@
 /*------------------ 01. Function Prototypes ------------------*/
 void STK_voidInit(void);
 void STK_voidSetBusyWait(u32 Copy_u32Ticks);
-
+void STK_voidDelayMs(u32 Copy_u32Ms);
 #endif

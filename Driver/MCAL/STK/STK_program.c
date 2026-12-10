@@ -7,9 +7,9 @@
 /****************************************************************/
 #include "STD_TYPES.h"
 #include "BIT_MATH.h"
-#include "STK_private.h"
 #include "STK_interface.h"
 #include "STK_config.h"
+#include "STK_private.h"
 
 /*------------------ 01. Init ------------------*/
 void STK_voidInit(void)
@@ -50,3 +50,16 @@ void STK_voidSetBusyWait(u32 Copy_u32Ticks)
     }
     CLR_BIT(STK_CTRL, STK_CTRL_ENABLE);
 }
+
+/*------------------ 03. Delay in Milliseconds ------------------*/
+void STK_voidDelayMs(u32 Copy_u32Ms)
+{
+    u32 Local_u32Count;
+
+    /* Wait 1 ms, Copy_u32Ms times - no 24-bit limit on the total */
+    for (Local_u32Count = 0; Local_u32Count < Copy_u32Ms; Local_u32Count++)
+    {
+        STK_voidSetBusyWait(STK_TICKS_PER_MS);
+    }
+}
+
