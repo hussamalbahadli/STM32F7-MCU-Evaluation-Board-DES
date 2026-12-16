@@ -16,7 +16,7 @@
 #include "GPIO_interface.h"
 #include "STK_interface.h"
 
-#define BLINK_PERIOD_MS     1000UL     /* 10 s */
+#define BLINK_PERIOD_MS     10000UL    /* 10 s */
 
 void Blink(void);
 
