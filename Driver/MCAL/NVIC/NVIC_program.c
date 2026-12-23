@@ -21,3 +21,36 @@ void NVIC_voidEnableInterrupt(u8 Copy_u8IntId)
 
     NVIC_ISER(Copy_u8IntId / 32) = 1UL << (Copy_u8IntId % 32);   /* write-1: zeros do nothing */
 }
+
+/*------------------ 02. Disable Interrupt ------------------*/
+void NVIC_voidDisableInterrupt(u8 Copy_u8IntId)
+{
+    if (Copy_u8IntId >= NVIC_IRQ_COUNT)
+    {
+        return;
+    }
+
+    NVIC_ICER(Copy_u8IntId / 32) = 1UL << (Copy_u8IntId % 32);
+}
+
+/*------------------ 03. Set Pending Flag ------------------*/
+void NVIC_voidSetPendingFlag(u8 Copy_u8IntId)
+{
+    if (Copy_u8IntId >= NVIC_IRQ_COUNT)
+    {
+        return;
+    }
+
+    NVIC_ISPR(Copy_u8IntId / 32) = 1UL << (Copy_u8IntId % 32);
+}
+
+/*------------------ 04. Clear Pending Flag ------------------*/
+void NVIC_voidClearPendingFlag(u8 Copy_u8IntId)
+{
+    if (Copy_u8IntId >= NVIC_IRQ_COUNT)
+    {
+        return;
+    }
+
+    NVIC_ICPR(Copy_u8IntId / 32) = 1UL << (Copy_u8IntId % 32);
+}
