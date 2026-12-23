@@ -54,3 +54,14 @@ void NVIC_voidClearPendingFlag(u8 Copy_u8IntId)
 
     NVIC_ICPR(Copy_u8IntId / 32) = 1UL << (Copy_u8IntId % 32);
 }
+
+/*------------------ 05. Set Priority ------------------*/
+void NVIC_voidSetPriority(u8 Copy_u8IntId, u8 Copy_u8Priority)
+{
+    if (Copy_u8IntId >= NVIC_IRQ_COUNT || Copy_u8Priority > NVIC_PRIORITY_MAX)
+    {
+        return;
+    }
+
+    NVIC_IPR(Copy_u8IntId) = (Copy_u8Priority << NVIC_PRIORITY_SHIFT);
+}

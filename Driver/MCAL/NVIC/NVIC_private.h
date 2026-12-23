@@ -31,4 +31,9 @@
 /*------------------ 04. Interrupt Count ------------------*/
 #define NVIC_IRQ_COUNT      98          /* IRQ 0..97 on STM32F746 */
 
+/*------------------ 05. Priority ------------------*/
+/* IPR byte: bits 7:4 = priority, bits 3:0 not implemented on STM32F7 */
+#define NVIC_PRIORITY_SHIFT 4
+#define NVIC_PRIORITY_MAX   15          /* 0 = highest, 15 = lowest */
+
 #endif
