@@ -17,7 +17,29 @@
 
 int main(void)
 {
+    /* 01. Clocks */
+    RCC_voidInitSysClock();
+    RCC_voidEnableClock(RCC_AHB1, RCC_AHB1_GPIOB);
+
+    /* 02. PB0 as push-pull output */
+    GPIO_voidSetPinDirection(GPIO_PORTB, GPIO_PIN0, GPIO_OUTPUT_PUSHPULL);
+
+    /* 03. SysTick for the delay */
+    STK_voidInit();
+
+    /* 04. Enable EXTI0 (IRQ 6) */
+    NVIC_voidEnableInterrupt(6);
+
+    /* 05. Trigger EXTI0 in software once a second */
     while (1)
     {
+        NVIC_voidSetPendingFlag(6);
+        STK_voidDelayMs(500);
     }
+}
+
+/* Runs when IRQ 6 is pending and enabled - keep it short */
+void EXTI0_IRQHandler(void)
+{
+    GPIO_voidTogglePin(GPIO_PORTB, GPIO_PIN0);
 }
