@@ -1,0 +1,36 @@
+/****************************************************************/
+/* Author   : Hussam Ali                                        */
+/* Example  : 05_EXTI_Button                                    */
+/* Target   : STM32F746ZG  (NUCLEO-F746ZG)                      */
+/* Board    : B1 (blue button) on PC13, LD1 (green) on PB0      */
+/****************************************************************/
+/* Acceptance test for the EXTI driver: each press of B1 raises
+ * EXTI13 (IRQ 40) and its handler toggles LD1. */
+#include "STD_TYPES.h"
+#include "BIT_MATH.h"
+
+#include "RCC_interface.h"
+#include "GPIO_interface.h"
+#include "NVIC_interface.h"
+#include "EXTI_interface.h"
+
+int main(void)
+{
+    /* 01. Clocks: GPIOB, GPIOC, SYSCFG */
+
+    /* 02. PB0 output, PC13 input */
+
+    /* 03. EXTI line 13: port, trigger, enable */
+
+    /* 04. NVIC: enable IRQ 40 */
+
+    while (1)
+    {
+    }
+}
+
+/* Shared by EXTI lines 10..15 */
+void EXTI15_10_IRQHandler(void)
+{
+
+}
