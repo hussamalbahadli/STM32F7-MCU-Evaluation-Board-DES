@@ -27,7 +27,10 @@
 #define RCC_AHB1_GPIOJ 9
 #define RCC_AHB1_GPIOK 10
 
-/*------------------ 03. Function Prototypes ------------------*/
+/*------------------ 03. APB2 Peripherals ------------------*/
+#define RCC_APB2_SYSCFG 14
+
+/*------------------ 04. Function Prototypes ------------------*/
 void RCC_voidInitSysClock(void);
 void RCC_voidEnableClock(u8 Copy_u8BusId, u8 Copy_u8PeripheralId);
 void RCC_voidDisableClock(u8 Copy_u8BusId, u8 Copy_u8PeripheralId);
