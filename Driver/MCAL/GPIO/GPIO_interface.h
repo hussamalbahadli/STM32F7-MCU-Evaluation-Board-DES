@@ -53,13 +53,14 @@
 #define GPIO_INPUT_PULLDOWN     0x02    /* 000 00 0 10 */
 #define GPIO_OUTPUT_PUSHPULL    0x08    /* 000 01 0 00 */
 #define GPIO_OUTPUT_OPENDRAIN   0x0C    /* 000 01 1 00 */
+#define GPIO_AF_PUSHPULL        0x10    /* 000 10 0 00 */
 #define GPIO_ANALOG             0x18    /* 000 11 0 00 */
-
 
 /*------------------ 05. Function Prototypes ------------------*/
 void GPIO_voidSetPinDirection(u8 Copy_u8PortId, u8 Copy_u8PinId, u8 Copy_u8Mode);
 void GPIO_voidSetPinValue(u8 Copy_u8PortId, u8 Copy_u8PinId, u8 Copy_u8Value);
 u8   GPIO_u8GetPinValue(u8 Copy_u8PortId, u8 Copy_u8PinId);
 void GPIO_voidTogglePin(u8 Copy_u8PortId, u8 Copy_u8PinId);
+void GPIO_voidSetAlternateFunction(u8 Copy_u8PortId, u8 Copy_u8PinId, u8 Copy_u8AfId);
 
 #endif

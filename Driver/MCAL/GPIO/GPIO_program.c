@@ -102,3 +102,20 @@ void GPIO_voidTogglePin(u8 Copy_u8PortId, u8 Copy_u8PinId)
         GPIO_BSRR(Copy_u8PortId) = (0x00000001UL << Copy_u8PinId);
     }
 }
+
+/*------------------ 05. Set Alternate Function ------------------*/
+void GPIO_voidSetAlternateFunction(u8 Copy_u8PortId, u8 Copy_u8PinId, u8 Copy_u8AfId)
+{
+    u8 Local_u8Shift;
+
+    /* 01. Range check */
+    if ((Copy_u8PortId > GPIO_PORTK) || (Copy_u8PinId > GPIO_PIN15) || (Copy_u8AfId > 15))
+    {
+        return; /* TODO: error */
+    }
+
+    /* 02. AFR - 4 bits per pin, 8 pins per register */
+    Local_u8Shift = (Copy_u8PinId % 8) * 4;
+    GPIO_AFR(Copy_u8PortId, Copy_u8PinId / 8) &= ~(0x0000000FUL << Local_u8Shift);
+    GPIO_AFR(Copy_u8PortId, Copy_u8PinId / 8) |=  ((u32)Copy_u8AfId << Local_u8Shift);
+}

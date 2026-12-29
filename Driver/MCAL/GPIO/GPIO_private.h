@@ -28,6 +28,7 @@
 #define GPIO_IDR_OFFSET     0x10UL
 #define GPIO_ODR_OFFSET     0x14UL
 #define GPIO_BSRR_OFFSET    0x18UL
+#define GPIO_AFR_OFFSET     0x20UL      /* AFRL, then AFRH at 0x24 */
 
 /*------------------ 03. Register Definitions ------------------*/
 #define GPIO_MODER(PORT)    (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_MODER_OFFSET))
@@ -37,6 +38,8 @@
 #define GPIO_IDR(PORT)      (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_IDR_OFFSET))
 #define GPIO_ODR(PORT)      (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_ODR_OFFSET))
 #define GPIO_BSRR(PORT)     (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_BSRR_OFFSET))
+/* n = pin / 8: 0 = AFRL (pins 0..7), 1 = AFRH (pins 8..15), 4 bits per pin */
+#define GPIO_AFR(PORT, n)   (*(volatile u32 *)(GPIO_BASE(PORT) + GPIO_AFR_OFFSET + ((n) * 4)))
 
 /*------------------ 04. Output Speed Values (OSPEEDR) ------------------*/
 #define GPIO_SPEED_LOW          0x0     /* 00 */
