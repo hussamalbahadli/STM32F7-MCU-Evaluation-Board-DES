@@ -858,6 +858,31 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>MCAL/USART</GroupName>
+          <Files>
+            <File>
+              <FileName>USART_program.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_program.c</FilePath>
+            </File>
+            <File>
+              <FileName>USART_private.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_private.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_interface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_interface.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_config.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>
@@ -1714,6 +1739,31 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>MCAL/USART</GroupName>
+          <Files>
+            <File>
+              <FileName>USART_program.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_program.c</FilePath>
+            </File>
+            <File>
+              <FileName>USART_private.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_private.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_interface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_interface.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_config.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>
@@ -2566,6 +2616,31 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Example\05_EXTI_Button\main.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MCAL/USART</GroupName>
+          <Files>
+            <File>
+              <FileName>USART_program.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_program.c</FilePath>
+            </File>
+            <File>
+              <FileName>USART_private.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_private.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_interface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_interface.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_config.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -3495,6 +3570,31 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>MCAL/USART</GroupName>
+          <Files>
+            <File>
+              <FileName>USART_program.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_program.c</FilePath>
+            </File>
+            <File>
+              <FileName>USART_private.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_private.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_interface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_interface.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_config.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>
@@ -3833,7 +3933,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Driver\LIB;..\Driver\MCAL\RCC;..\Driver\MCAL\GPIO;..\Driver\MCAL\STK;..\Driver\MCAL\NVIC;..\Driver\MCAL\EXTI</IncludePath>
+              <IncludePath>..\Driver\LIB;..\Driver\MCAL\RCC;..\Driver\MCAL\GPIO;..\Driver\MCAL\STK;..\Driver\MCAL\NVIC;..\Driver\MCAL\EXTI;..\Driver\MCAL\USART</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -4347,6 +4447,31 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Example\05_EXTI_Button\main.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MCAL/USART</GroupName>
+          <Files>
+            <File>
+              <FileName>USART_program.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_program.c</FilePath>
+            </File>
+            <File>
+              <FileName>USART_private.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_private.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_interface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_interface.h</FilePath>
+            </File>
+            <File>
+              <FileName>USART_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Driver\MCAL\USART\USART_config.h</FilePath>
             </File>
           </Files>
         </Group>
