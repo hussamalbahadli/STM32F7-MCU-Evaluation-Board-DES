@@ -14,11 +14,17 @@ Driver/
  ├── MCAL/           Hardware layer: touches registers directly
  │    ├── RCC/
  │    ├── GPIO/
- │    └── STK/
+ │    ├── STK/
+ │    ├── NVIC/
+ │    └── EXTI/
  ├── HAL/            Higher layer: uses MCAL, knows no registers
  └── SERVICES/       Generic services (scheduler, filters, ...)
 Example/
- └── 01_GPIO_Blink/  One main.c per example
+ ├── 01_GPIO_Blink/     One main.c per example
+ ├── 02_STK_Blink/
+ ├── 03_STK_Interrupt/
+ ├── 04_NVIC_Test/
+ └── 05_EXTI_Button/
 Project/
  ├── STM32F7_Drivers.uvprojx   One Keil project, one target per example
  └── Startup/                  Hand-written startup file (vector table, Reset_Handler)
@@ -48,7 +54,19 @@ Every driver consists of **four files**:
 | RCC | Done — HSI system clock, peripheral clock enable/disable |
 | GPIO | Done — pin mode (MODER/OTYPER/PUPDR packed in one byte), default speed from config, set/get/toggle through BSRR and IDR. Tested on the board |
 | Startup | Done — vector table, stack in DTCM, FPU enable, weak default handlers |
-| STK | Next |
+| STK | Done — busy-wait delay, periodic callback in ticks or milliseconds; the millisecond version counts in software, so it is not limited by the 24-bit counter |
+| NVIC | Done — enable/disable, set/clear pending, priority (4 bits, 0 = highest) |
+| EXTI | Driver written — port, trigger, enable/disable, clear pending. Button example in progress |
+
+### Examples
+
+| Example | What it shows |
+|---|---|
+| `01_GPIO_Blink` | LD1 blinks from a busy loop — acceptance test for RCC and GPIO |
+| `02_STK_Blink` | LD1 toggles every second, timed by SysTick |
+| `03_STK_Interrupt` | LD1 toggles every 10 s from the SysTick interrupt while the main loop stays empty |
+| `04_NVIC_Test` | EXTI0 and EXTI1 triggered in software to show preemption on LD1 and LD2 |
+| `05_EXTI_Button` | In progress — button B1 raises EXTI13 and toggles LD1 |
 
 ---
 
@@ -97,7 +115,7 @@ Keil MDK-ARM (uVision 5), Arm Compiler 6, MicroLIB. Open `Project/STM32F7_Driver
 - New example: copy an existing target, swap the `main.c`, and point its output folder to `Objects/<target>/`.
 - Device pack: `Keil.STM32F7xx_DFP` 3.x. It no longer ships a startup component, so the startup file lives in `Project/Startup/` and only `CMSIS:CORE` is selected in the Run-Time Environment.
 
-`Example/01_GPIO_Blink/main.c` is the acceptance test for RCC and GPIO: its logic is never changed to suit the drivers. It runs on the board — LD1 blinks. Its delay is a busy loop and is not calibrated; the STK driver replaces it.
+`Example/01_GPIO_Blink/main.c` is the acceptance test for RCC and GPIO: its logic is never changed to suit the drivers. It runs on the board — LD1 blinks. Its delay is a busy loop and is not calibrated; from `02_STK_Blink` on, timing comes from the STK driver.
 
 ---
 
